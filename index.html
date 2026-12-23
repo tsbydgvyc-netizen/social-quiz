@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17387a">
+<title>سوشال كويز | اختبارات الاجتماعيات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317387a'/%3E%3Cpath d='M10 52V42h8V32h8V22h12v10h8v10h8v10z' fill='%23d9a22b'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lapis:#17387a;--river:#0e7c86;--gold:#d9a22b;--reed:#3f8f5b;--brick:#b8432f;
+  --bg:#eef2f8;--card:#fff;--ink:#1b2236;--sub:#5b6478;--line:#d6dcea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--ink:#eef1f8;--sub:#a3adc2;--line:#2b3550}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',Tahoma,serif;font-size:18px;line-height:1.9}
+#app{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+button,select,input{font:inherit;color:inherit}
+button{font-family:'Reem Kufi','Noto Naskh Arabic',sans-serif}
+.hero{position:relative;overflow:hidden;background:var(--lapis);color:#fff;border-radius:18px;padding:24px 20px 22px;border-bottom:5px solid var(--gold)}
+.hero h1{font-family:'Reem Kufi',sans-serif;font-size:2.2rem;margin:0 0 4px;line-height:1.4}
+.hero p{margin:0;max-width:30em;color:#eef2fb;line-height:1.9}
+.zig{position:absolute;left:14px;bottom:0;width:120px;height:66px;background:var(--gold);opacity:.92;
+  clip-path:polygon(0 100%,0 80%,14% 80%,14% 60%,28% 60%,28% 40%,42% 40%,42% 20%,58% 20%,58% 40%,72% 40%,72% 60%,86% 60%,86% 80%,100% 80%,100% 100%)}
+.mute{position:absolute;top:10px;left:12px;z-index:2;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:2px 10px;font-size:1.1rem;cursor:pointer}
+.coin{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:-.2em;margin-inline:2px;background:radial-gradient(circle at 35% 30%,#fff3b8 0,#f2c94c 40%,#c58f1a 100%);box-shadow:inset 0 0 0 .12em #b98410,0 1px 2px rgba(0,0,0,.25)}
+.coin.sm{width:.9em;height:.9em}
+.wallet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.wallet b{font-family:'Reem Kufi',sans-serif;font-size:1.15em}
+.wbar{flex:1 1 90px;min-width:70px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+.wallet.pulse{animation:pulse .7s ease-out}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.03);box-shadow:0 0 0 4px rgba(217,162,43,.4)}100%{transform:scale(1)}}
+.banner{margin:8px 0;padding:10px 14px;border-radius:12px;border:1px dashed var(--brick);background:rgba(184,67,47,.1)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.ctl label,.field{display:block;font-size:.95rem;color:var(--sub)}
+select,input[type=text]{width:100%;margin-top:2px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:1rem}
+.chk input{width:1.1em;height:1.1em;vertical-align:-.15em}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0;padding-bottom:4px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:1rem}
+.tab.on{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 18px;font-size:1.05rem;cursor:pointer}
+.btn.primary{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2b2000}
+.btn:active{transform:scale(.98)}
+.card{border:1px solid var(--line);border-right:6px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--card);margin-top:8px}
+.steps{display:flex;align-items:flex-end;gap:4px;height:32px;margin-bottom:10px}
+.steps i{flex:1;max-width:28px;background:var(--line);border-radius:3px 3px 0 0;transition:background .25s}
+.steps i.on{background:var(--gold)}.steps i.cur{background:var(--river)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.95rem;color:var(--sub)}
+.chip{font-family:'Reem Kufi',sans-serif;background:var(--lapis);color:#fff;border-radius:999px;padding:1px 12px;display:inline-block}
+.score{margin-inline-start:auto;font-weight:700;color:var(--river)}
+.q{font-size:1.45rem;line-height:2.1;margin-top:8px;font-weight:600}
+.timer{margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.tnum{font-weight:700;color:var(--reed);margin-bottom:4px}
+.tbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--reed);transition:width .25s linear,background .3s}
+.timer.mid .tnum{color:#b7791f}.timer.mid .tbar i{background:#e0a21a}
+.timer.low .tnum{color:var(--brick)}.timer.low .tbar i{background:var(--brick)}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ch{text-align:right;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;cursor:pointer}
+.ch.ok{border-color:var(--reed);background:rgba(63,143,91,.16)}
+.ch.bad{border-color:var(--brick);background:rgba(184,67,47,.14)}
+.ch.dim{opacity:.55}
+.ans{display:flex;gap:8px;margin-top:10px}.ans input{margin:0;flex:1}
+.fb{border-radius:12px;padding:12px 16px;border:1px solid;margin-top:10px;line-height:1.9}
+.fb.ok{background:rgba(63,143,91,.13);border-color:var(--reed)}
+.fb.bad{background:rgba(184,67,47,.13);border-color:var(--brick);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.fb>b:first-child{font-family:'Reem Kufi',sans-serif;font-size:1.15rem}
+.ev{font-size:.95rem;color:var(--sub)}
+.reward{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-weight:700}
+.pop{display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;font-weight:700}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+.gift{margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(217,162,43,.18);border:1px dashed var(--gold);font-weight:700}
+.result{text-align:center;padding:20px 14px;border-radius:16px;border:1px solid var(--line);border-top:6px solid var(--gold);background:var(--card);margin-top:8px}
+.result .steps{justify-content:center;margin-bottom:4px}
+.big{font-family:'Reem Kufi',sans-serif;font-size:3.2rem;color:var(--river);line-height:1.4}
+.lbl{font-size:1.3rem;font-weight:700}
+.review{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--brick)}
+.review li{margin:8px 0}
+.empty{text-align:center;padding:22px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--sub)}
+.fc{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;padding:22px 16px;font-size:1.45rem;line-height:2.1;border:2px solid var(--lapis);margin-top:8px;background:var(--card)}
+.fc.back{background:var(--lapis);color:#fff;border-color:var(--gold)}
+.fc small{font-family:'Reem Kufi',sans-serif;opacity:.8;font-size:1rem;margin-bottom:8px}
+.cert{max-width:820px;margin:10px auto;padding:10px;border:10px double var(--gold);border-radius:14px;background:#fffdf6;color:#1b2a4a}
+.cert .in{border:2px solid var(--lapis);border-radius:8px;padding:26px 16px;text-align:center}
+.cert .czig{width:90px;height:44px;margin:0 auto 6px;background:var(--gold);clip-path:polygon(0 100%,0 75%,15% 75%,15% 50%,30% 50%,30% 25%,70% 25%,70% 50%,85% 50%,85% 75%,100% 75%,100% 100%)}
+.cert h2{font-family:'Reem Kufi',serif;font-size:2rem;margin:4px 0;color:var(--lapis)}
+.cert .cname{font-family:'Reem Kufi',serif;font-size:2.3rem;margin:10px auto;padding:0 20px 4px;display:inline-block;border-bottom:3px solid var(--gold)}
+.cert p{font-size:1.15rem;line-height:2;margin:4px 0}
+.cert .sig{margin-top:18px}.cert .sline{width:190px;border-top:2px solid #1b2a4a;margin:0 auto 6px}
+.hist{width:100%;border-collapse:collapse;margin-top:8px}
+.hist th{background:var(--lapis);color:#fff;padding:8px;text-align:right;font-family:'Reem Kufi',sans-serif}
+.hist td{padding:7px 8px;border-top:1px solid var(--line)}
+.tlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+.tlist label{display:flex;align-items:center;gap:4px;font-size:1rem;color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.foot{text-align:center;margin-top:22px;padding:12px;border-top:3px double var(--gold);color:var(--sub);font-size:.95rem}
+#printbox{display:none}
+.exam{background:#fff;color:#111;line-height:2;font-size:16px;padding:6px 4px;direction:rtl;text-align:right}
+.exam .hd{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;align-items:center;border:2px solid #111;padding:8px 12px;border-radius:6px}
+.exam .hd .mid{text-align:center;font-weight:700;font-size:1.25em}.exam .hd .lf{text-align:left}
+.exam .nm{margin:10px 0 4px;border-bottom:1px dotted #111;padding-bottom:2px}
+.exam h3{margin:18px 0 4px;font-size:1.1em;border-right:5px solid #111;padding-right:8px}
+.exam ol{margin:0;padding-right:26px}.exam li{margin:3px 0}
+.exam .opts{list-style:none;margin:0;padding:0 8px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.exam .opts span{font-weight:700;margin-left:4px}
+.exam .box{display:inline-block;min-width:46px;border:1px solid #111;border-radius:4px;text-align:center}
+.exam .lines{height:56px;background:repeating-linear-gradient(transparent 0 26px,#999 26px 27px)}
+.exam .key{page-break-before:always;margin-top:26px;border-top:3px double #111;padding-top:8px}
+.exam .ft{margin-top:22px;text-align:center;font-size:.85em;color:#444;border-top:1px solid #999;padding-top:6px}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}body.pr #app{display:none}body.pr #printbox{display:block}}
+@media (prefers-reduced-motion:reduce){.pop,.fb.bad,.wallet.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hero">
+    <button type="button" class="mute" id="muteBtn" data-act="mute" aria-label="تشغيل الصوت أو كتمه">🔊</button>
+    <h1>سوشال كويز</h1>
+    <p>اختبر نفسك في الاجتماعيات للصف السادس الابتدائي واجمع العملات الذهبية. كل سؤال من الكتاب المقرر.</p>
+    <div class="zig"></div>
+  </div>
+  <div id="wallet" class="wallet"></div>
+  <div id="banner"></div>
+  <div class="ctl">
+    <label>الموضوع<select id="topic"></select></label>
+    <label>المستوى<select id="level"><option>الكل</option><option>سهل</option><option>متوسط</option><option>صعب</option></select></label>
+    <label>العدد<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+  </div>
+  <div class="chk">
+    <label><input type="checkbox" id="ad" checked> الأرقام الهندية</label>
+    <label><input type="checkbox" id="tmr" checked> المؤقت</label>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-act="tab" data-tab="play">🎯 تحدي</button>
+    <button class="tab" data-act="tab" data-tab="cards">🃏 بطاقات</button>
+    <button class="tab" data-act="tab" data-tab="cert">🎓 شهادتي</button>
+    <button class="tab" data-act="tab" data-tab="exam">🖨️ ورقة امتحان</button>
+  </div>
+
+  <section id="p-play" class="panel on">
+    <label class="field">اسمك (للشهادة)<input type="text" id="name" maxlength="30" placeholder="مثال أحمد محمد" autocomplete="off"></label>
+    <div class="row">
+      <button class="btn primary" data-act="start">ابدأ التحدي</button>
+      <button class="btn gold" data-act="daily">🔥 تحدي اليوم</button>
+    </div>
+    <div id="qbox"></div>
+  </section>
+
+  <section id="p-cards" class="panel">
+    <div class="row"><button class="btn primary" data-act="cards">ابدأ البطاقات</button></div>
+    <div id="cbox"></div>
+  </section>
+
+  <section id="p-cert" class="panel">
+    <div class="row">
+      <button class="btn primary" data-act="cert">أظهر شهادتي</button>
+      <button class="btn" data-act="reset">تصفير رصيدي</button>
+    </div>
+    <div id="certbox"></div>
+    <div id="hist"></div>
+  </section>
+
+  <section id="p-exam" class="panel">
+    <div class="field">المواضيع (بلا اختيار تؤخذ كلها)</div>
+    <div class="tlist" id="etopics"></div>
+    <div class="nums">
+      <label class="field">اختيار من متعدد<select id="ex_mcq"></select></label>
+      <label class="field">صح وخطأ<select id="ex_tf"></select></label>
+      <label class="field">أكمل الفراغ<select id="ex_fill"></select></label>
+      <label class="field">عرّف<select id="ex_define"></select></label>
+      <label class="field">علّل<select id="ex_why"></select></label>
+    </div>
+    <div class="nums">
+      <label class="field">اسم المدرسة<input type="text" id="ex_school" maxlength="80"></label>
+      <label class="field">مدرّس المادة<input type="text" id="ex_teacher" maxlength="60"></label>
+      <label class="field">عنوان الورقة<input type="text" id="ex_title" maxlength="60" value="امتحان مراجعة"></label>
+    </div>
+    <div class="row"><button class="btn primary" data-act="exam">أنشئ ورقة الامتحان</button></div>
+    <div id="examout"></div>
+  </section>
+
+  <div class="foot"><b>جميع الحقوق محفوظة © الأستاذ مهند السعد</b><br>تطبيق تعليمي مبني حصراً على كتاب الاجتماعيات للصف السادس الابتدائي (وزارة التربية العراقية)<br>social-Quiz (سوشال كويز)</div>
+</div>
+<div id="printbox"></div>
+<script id="bank" type="application/json">{"meta": {"title": "سوشال كويز", "school": "", "teacher": "الأستاذ مهند السعد", "demo": true, "certMin": 50}, "questions": [{"id": "d1", "t": "تجريبي", "l": "سهل", "k": "mcq", "q": "سؤال تجريبي لاختبار شكل التطبيق: اختر الجواب الأول", "c": ["الجواب الأول", "الجواب الثاني", "الجواب الثالث", "الجواب الرابع"], "a": 0, "e": "هذا توضيح تجريبي", "s": "تجريبي"}, {"id": "d2", "t": "تجريبي", "l": "متوسط", "k": "mcq", "q": "سؤال تجريبي آخر: اختر الجواب الثالث", "c": ["الجواب الأول", "الجواب الثاني", "الجواب الثالث", "الجواب الرابع"], "a": 2, "e": "هذا توضيح تجريبي"}, {"id": "d3", "t": "تجريبي", "l": "صعب", "k": "mcq", "q": "سؤال تجريبي صعب: اختر الجواب الرابع", "c": ["الجواب الأول", "الجواب الثاني", "الجواب الثالث", "الجواب الرابع"], "a": 3, "e": "هذا توضيح تجريبي"}, {"id": "d4", "t": "تجريبي", "l": "سهل", "k": "tf", "q": "عبارة تجريبية: الجواب الصحيح لهذه العبارة هو صح", "a": 0, "e": "هذا توضيح تجريبي"}, {"id": "d5", "t": "تجريبي", "l": "متوسط", "k": "tf", "q": "عبارة تجريبية: الجواب الصحيح لهذه العبارة هو خطأ", "a": 1, "e": "الصواب أن الجواب خطأ لأن هذه عبارة تجريبية"}, {"id": "d6", "t": "تجريبي", "l": "سهل", "k": "fill", "q": "أكمل الجملة التجريبية: الجواب الصحيح هو ........ فقط", "c": ["أول", "ثان", "ثالث", "رابع"], "a": 1, "e": "هذا توضيح تجريبي"}, {"id": "d7", "t": "تجريبي", "l": "متوسط", "k": "fill", "q": "أكمل الجملة التجريبية الثانية: الكلمة الصحيحة هي ........", "c": ["ألف", "باء", "جيم", "دال"], "a": 2, "e": "هذا توضيح تجريبي"}, {"id": "d8", "t": "تجريبي", "l": "سهل", "k": "typed", "q": "سؤال تجريبي مكتوب: اكتب كلمة تجربة", "ans": ["تجربة", "تجربه"], "e": "هذا توضيح تجريبي"}, {"id": "d9", "t": "تجريبي", "l": "متوسط", "k": "define", "q": "عرّف الكلمة التجريبية", "ans": ["تعريف تجريبي"]}, {"id": "d10", "t": "تجريبي", "l": "متوسط", "k": "why", "q": "علّل: لماذا هذا السؤال تجريبي", "ans": ["لأنه للتجربة فقط"]}]}</script>
+<script>
+(function(){
+'use strict';
+var SQ = window.SQ = {on:true, ctx:null, master:null, unlocked:false};
+var KEYS = {wallet:'sq_static_wallet_v1', cfg:'sq_static_cfg_v1', hist:'sq_static_hist_v1', mute:'sq_static_mute_v1', daily:'sq_static_daily_v1'};
+var KIND = {mcq:'اختيار من متعدد', tf:'صح أم خطأ', fill:'أكمل الفراغ', typed:'اكتب الجواب', define:'عرّف', why:'علّل'};
+var PLAY = ['mcq','tf','fill','typed'];
+var ORDERED = /جميع|كل ما|كلا|كلتا|لا شيء|لا شئ|ما سبق|كلها/;
+var COIN_BASE = {'سهل':10,'متوسط':15,'صعب':20};
+var RANKS = [[0,'مبتدئ'],[100,'نشيط'],[300,'مجتهد'],[600,'متفوق'],[1000,'بطل'],[2000,'نجم الصف']];
+var MOTIV = {'ممتاز':'أداء رائع وصلت إلى القمة','جيد جداً':'أنت قريب جداً من القمة','جيد':'مستوى جيد وبقليل من المراجعة تصل إلى الأفضل','متوسط':'بداية طيبة وراجع الأسئلة التي أخطأت فيها','مقبول':'راجع الدرس مرة أخرى ثم أعد المحاولة','ضعيف يحتاج إلى مراجعة':'لا بأس اقرأ الدرس بتأن ثم أعد الاختبار'};
+
+/* ───────── أدوات ───────── */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var cfg = {ad:true, timer:true, topic:'الكل', level:'الكل', n:10};
+function D(s){ return cfg.ad ? String(s).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }) : String(s); }
+function E(s){ return esc(D(s)); }
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function cleanName(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+function todayIraq(){ return new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10); }
+function coin(sm){ return '<span class="coin' + (sm ? ' sm' : '') + '"></span>'; }
+
+/* ───────── المحرك (دوال خالصة) ───────── */
+function normAr(s){
+  s = String(s).normalize('NFKC').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+  s = s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+  s = s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  return s.replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function lcsRatio(a, b){
+  var n = a.length, m = b.length; if (!n || !m) return 0;
+  var prev = new Array(m + 1).fill(0), cur = new Array(m + 1).fill(0), i, j, t;
+  for (i = 1; i <= n; i++){
+    for (j = 1; j <= m; j++) cur[j] = a.charAt(i - 1) === b.charAt(j - 1) ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+    t = prev; prev = cur; cur = t;
+  }
+  return 2 * prev[m] / (n + m);
+}
+function gradeTyped(ans, accepted){
+  var a = normAr(ans); if (!a) return false;
+  for (var k = 0; k < accepted.length; k++){
+    var b = normAr(accepted[k]); if (!b) continue;
+    if (a === b) return true;
+    var wa = a.split(' '), wb = b.split(' ');
+    if (b.length >= 3 && a.indexOf(b) >= 0 && wa.length <= wb.length + 1) return true;
+    if (lcsRatio(a, b) >= 0.85) return true;
+    if (wb.length >= 3){
+      var sa = {}, hit = 0; wa.forEach(function(w){ sa[w] = 1; });
+      wb.forEach(function(w){ if (sa[w]) hit++; });
+      if (hit / wb.length >= 0.8) return true;
+    }
+  }
+  return false;
+}
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashStr(s){ var h = 2166136261; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffle(a, rnd){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function prep(q, rnd){
+  var c = {}; for (var k in q) c[k] = q[k];
+  if ((q.k === 'mcq' || q.k === 'fill') && !q.c.some(function(x){ return ORDERED.test(x); })){
+    var right = q.c[q.a]; c.c = shuffle(q.c, rnd); c.a = c.c.indexOf(right);
+  }
+  return c;
+}
+function buildRound(bank, opt, rnd){
+  var pool = bank.questions.filter(function(q){
+    return PLAY.indexOf(q.k) >= 0 && (opt.topic === 'الكل' || q.t === opt.topic) && (opt.level === 'الكل' || q.l === opt.level);
+  });
+  return shuffle(pool, rnd).slice(0, opt.n).map(function(q){ return prep(q, rnd); });
+}
+function dailyRound(bank, day){
+  var rnd = mulberry32(hashStr('sq|' + day));
+  var pool = bank.questions.filter(function(q){ return PLAY.indexOf(q.k) >= 0; });
+  return shuffle(pool, rnd).slice(0, 5).map(function(q){ return prep(q, rnd); });
+}
+function rewardFor(level, streak){
+  var base = COIN_BASE[level] || 15, bonus = Math.min(5 * Math.max(streak - 1, 0), 25);
+  var gift = [5, 10, 15, 20].indexOf(streak) >= 0 ? 50 : 0;
+  return {base:base, bonus:bonus, gift:gift, total:base + bonus + gift, streak:streak};
+}
+function finishGift(p){ return p >= 90 ? {name:'الذهبي', amt:60} : p >= 70 ? {name:'الفضي', amt:30} : p >= 50 ? {name:'البرونزي', amt:15} : {name:'', amt:0}; }
+function gradeLabel(p){ return p >= 90 ? 'ممتاز' : p >= 80 ? 'جيد جداً' : p >= 70 ? 'جيد' : p >= 60 ? 'متوسط' : p >= 50 ? 'مقبول' : 'ضعيف يحتاج إلى مراجعة'; }
+function rankInfo(c){
+  var r = 0; RANKS.forEach(function(x, i){ if (c >= x[0]) r = i; });
+  var nx = RANKS[r + 1];
+  return {name:RANKS[r][1], pct: nx ? Math.floor((c - RANKS[r][0]) * 100 / (nx[0] - RANKS[r][0])) : 100};
+}
+function timeLimit(q){
+  var w = q.q.split(/\s+/).length + 0.5 * (q.c || []).reduce(function(s, c){ return s + c.split(/\s+/).length; }, 0);
+  return Math.round(Math.max(15, Math.min(120, 20 + w * (q.k === 'typed' ? 2 : 1))));
+}
+function answerText(q){ return q.k === 'mcq' || q.k === 'fill' ? q.c[q.a] : q.k === 'tf' ? q.c[q.a] : q.ans[0]; }
+
+function sanitizeBank(raw){
+  var meta = {title:'سوشال كويز', school:'', teacher:'الأستاذ مهند السعد', demo:false, certMin:50};
+  if (raw && raw.meta && typeof raw.meta === 'object') for (var k in raw.meta) meta[k] = raw.meta[k];
+  var out = {meta:meta, topics:[], questions:[]}, seen = {}, list = (raw && Array.isArray(raw.questions)) ? raw.questions : [];
+  list.forEach(function(x, i){
+    if (!x || typeof x.q !== 'string' || x.q.trim().length < 4) return;
+    var q = {id:String(x.id || 'q' + i), t:String(x.t || 'عام'), l:['سهل','متوسط','صعب'].indexOf(x.l) >= 0 ? x.l : 'متوسط', k:x.k, q:x.q.trim(), e:String(x.e || ''), s:String(x.s || '')};
+    if (x.k === 'mcq' || x.k === 'fill'){
+      if (!Array.isArray(x.c) || x.c.length !== 4) return;
+      var cs = x.c.map(String), u = {}; cs.forEach(function(c){ u[c] = 1; });
+      if (Object.keys(u).length !== 4 || !(x.a >= 0 && x.a < 4)) return;
+      q.c = cs; q.a = x.a | 0;
+    } else if (x.k === 'tf'){
+      if (x.a !== 0 && x.a !== 1) return;
+      q.c = ['صح', 'خطأ']; q.a = x.a;
+    } else if (x.k === 'typed' || x.k === 'define' || x.k === 'why'){
+      var ans = (Array.isArray(x.ans) ? x.ans : (x.ans ? [x.ans] : [])).map(String).filter(function(a){ return a.trim(); });
+      if (!ans.length) return;
+      q.ans = ans; q.c = [];
+    } else return;
+    if (!seen[q.t]){ seen[q.t] = 1; out.topics.push(q.t); }
+    out.questions.push(q);
+  });
+  return out;
+}
+SQ.engine = {normAr:normAr, gradeTyped:gradeTyped, buildRound:buildRound, dailyRound:dailyRound, rewardFor:rewardFor, finishGift:finishGift,
+  rankInfo:rankInfo, gradeLabel:gradeLabel, timeLimit:timeLimit, sanitizeBank:sanitizeBank, mulberry32:mulberry32, hashStr:hashStr, prep:prep};
+
+/* ───────── الصوت (تصفيق ونغمات بالشيفرة نفسها) ───────── */
+function ac(){
+  if (!SQ.ctx){
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    SQ.ctx = new C();
+    var comp = SQ.ctx.createDynamicsCompressor(), g = SQ.ctx.createGain();
+    g.gain.value = 0.7; g.connect(comp); comp.connect(SQ.ctx.destination); SQ.master = g;
+  }
+  return SQ.ctx;
+}
+function unlock(){
+  var c = ac(); if (!c) return;
+  if (c.state === 'suspended'){ try { c.resume(); } catch(e){} }
+  if (!SQ.unlocked){ try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); SQ.unlocked = true; } catch(e){} }
+}
+SQ.unlock = unlock;
+function tone(f, t, d, type, v){
+  var c = SQ.ctx, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(SQ.master); o.start(t); o.stop(t + d + 0.05);
+}
+function applause(t, dur, v){
+  var c = SQ.ctx, sr = c.sampleRate, n = Math.floor(sr * dur), i, k;
+  var buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0), claps = Math.floor(dur * 80);
+  for (k = 0; k < claps; k++){
+    var s = Math.floor(Math.random() * n * 0.92), len = Math.floor(sr * (0.012 + Math.random() * 0.022)), a = 0.3 + Math.random() * 0.7;
+    for (i = 0; i < len && s + i < n; i++) d[s + i] += (Math.random() * 2 - 1) * a * Math.exp(-i / (len * 0.28));
+  }
+  for (i = 0; i < n; i++){ var x = i / n, y = d[i] * Math.min(1, x * 10) * Math.pow(1 - x, 1.4); d[i] = y > 1 ? 1 : (y < -1 ? -1 : y); }
+  var src = c.createBufferSource(); src.buffer = buf;
+  var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.5;
+  var g = c.createGain(); g.gain.value = v; src.connect(bp); bp.connect(g); g.connect(SQ.master); src.start(t);
+}
+function chime(t){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, t + i * 0.1, 0.45, 'triangle', 0.22); }); }
+function coinSnd(t){ tone(987.77, t, 0.08, 'square', 0.10); tone(1318.51, t + 0.08, 0.45, 'square', 0.10); }
+function fanfare(t){ [[392, 0], [523.25, 0.14], [659.25, 0.28], [783.99, 0.42]].forEach(function(p, i){ var d = i === 3 ? 0.9 : 0.16; tone(p[0], t + p[1], d, 'sawtooth', 0.08); tone(p[0] * 2, t + p[1], d, 'triangle', 0.08); }); }
+function sad(t){
+  [[233.08, 0, 0.3], [220.0, 0.32, 0.3], [207.65, 0.64, 0.3], [196.0, 0.96, 0.9]].forEach(function(p, i){
+    var c = SQ.ctx, o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), t0 = t + p[1], d = p[2];
+    o.type = 'sawtooth'; lp.type = 'lowpass'; lp.frequency.value = 700; o.frequency.setValueAtTime(p[0], t0);
+    if (i === 3){ o.frequency.linearRampToValueAtTime(p[0] * 0.92, t0 + d); var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 6; lg.gain.value = 5; lfo.connect(lg); lg.connect(o.frequency); lfo.start(t0); lfo.stop(t0 + d + 0.05); }
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.03); g.gain.setValueAtTime(0.28, t0 + d * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(lp); lp.connect(g); g.connect(SQ.master); o.start(t0); o.stop(t0 + d + 0.05);
+  });
+}
+SQ.play = function(kinds){
+  if (!SQ.on) return;
+  var c = ac(); if (!c || !SQ.master) return;
+  try { if (c.state === 'suspended') c.resume(); } catch(e){}
+  var t = c.currentTime + 0.05;
+  String(kinds).split(/\s+/).forEach(function(k){
+    if (k === 'ok'){ chime(t); applause(t + 0.05, 1.5, 0.85); }
+    else if (k === 'coin'){ coinSnd(t + 0.45); coinSnd(t + 0.62); }
+    else if (k === 'gift'){ fanfare(t + 0.95); coinSnd(t + 1.9); coinSnd(t + 2.05); coinSnd(t + 2.2); }
+    else if (k === 'win'){ fanfare(t); applause(t + 0.1, 2.4, 0.9); for (var i = 0; i < 6; i++) coinSnd(t + 0.9 + i * 0.14); }
+    else if (k === 'bad'){ sad(t); }
+  });
+};
+
+/* ───────── الحالة ───────── */
+var BANK = {meta:{}, topics:[], questions:[]};
+var wallet = {coins:0, streak:0, name:''};
+var R = null, C = null, lastCert = '', lastExam = '', lastResult = '';
+function save(){ lsSet(KEYS.wallet, wallet); }
+function loadState(){
+  var w = lsGet(KEYS.wallet, null);
+  if (w && typeof w.coins === 'number' && w.coins >= 0) wallet = {coins:Math.floor(w.coins), streak:0, name:cleanName(w.name)};
+  var c = lsGet(KEYS.cfg, null);
+  if (c && typeof c === 'object'){ ['ad','timer'].forEach(function(k){ if (typeof c[k] === 'boolean') cfg[k] = c[k]; }); ['topic','level'].forEach(function(k){ if (typeof c[k] === 'string') cfg[k] = c[k]; }); if ([5,10,15,20].indexOf(c.n) >= 0) cfg.n = c.n; }
+  SQ.on = lsGet(KEYS.mute, '0') !== '1';
+}
+
+/* ───────── العرض ───────── */
+function renderWallet(gained){
+  var rk = rankInfo(wallet.coins), w = $('wallet');
+  w.className = 'wallet' + (gained ? ' pulse' : '');
+  w.innerHTML = coin() + '<span>رصيدك <b>' + E(wallet.coins) + '</b> عملة ذهبية</span>' + (gained ? '<span class="pop">ربحت ' + E(gained) + '</span>' : '') +
+    '<span>المرتبة <b>' + E(rk.name) + '</b></span><span class="wbar" aria-hidden="true"><i style="width:' + rk.pct + '%"></i></span>' +
+    (wallet.streak >= 2 ? '<span>🔥 ' + E(wallet.streak) + ' متتالية</span>' : '');
+  $('muteBtn').textContent = SQ.on ? '🔊' : '🔇';
+}
+function fillSelects(){
+  var h = '<option>الكل</option>' + BANK.topics.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+  $('topic').innerHTML = h;
+  if (BANK.topics.indexOf(cfg.topic) < 0) cfg.topic = 'الكل';
+  $('topic').value = cfg.topic; $('level').value = cfg.level; $('n').value = String(cfg.n);
+  $('ad').checked = cfg.ad; $('tmr').checked = cfg.timer;
+  $('etopics').innerHTML = BANK.topics.map(function(t){ return '<label><input type="checkbox" value="' + esc(t) + '"> ' + esc(t) + '</label>'; }).join('');
+  ['ex_mcq','ex_tf','ex_fill','ex_define','ex_why'].forEach(function(id){
+    var o = ''; for (var i = 0; i <= 10; i++) o += '<option>' + i + '</option>';
+    $(id).innerHTML = o; $(id).value = id === 'ex_define' || id === 'ex_why' ? '2' : '4';
+  });
+  $('ex_school').value = BANK.meta.school || ''; $('ex_teacher').value = BANK.meta.teacher || '';
+  $('name').value = wallet.name;
+  $('banner').innerHTML = BANK.meta.demo ? '<div class="banner">هذه أسئلة تجريبية لاختبار شكل التطبيق فقط. سيحل محلها بنك الأسئلة المستخرج من الكتاب عند رفع الملف questions.json.</div>' : '';
+}
+function stepsInner(i, n, answered){
+  var done = i + (answered ? 1 : 0), h = '';
+  for (var k = 0; k < n; k++) h += '<i class="' + (k < done ? 'on' : (k === i ? 'cur' : '')) + '" style="height:' + (8 + Math.floor(k * 22 / Math.max(n - 1, 1))) + 'px"></i>';
+  return h;
+}
+function showTab(name){
+  ['play','cards','cert','exam'].forEach(function(t){ $('p-' + t).className = 'panel' + (t === name ? ' on' : ''); });
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].className = 'tab' + (tabs[i].getAttribute('data-tab') === name ? ' on' : '');
+}
+function printHtml(h){
+  if (!h) return;
+  $('printbox').innerHTML = h; document.body.classList.add('pr');
+  try { window.print(); } catch(e){}
+  setTimeout(function(){ document.body.classList.remove('pr'); $('printbox').innerHTML = ''; }, 800);
+}
+
+/* ───────── التحدي ───────── */
+function clearTimer(){ if (R && R.timer){ clearInterval(R.timer); R.timer = null; } }
+function startRound(daily){
+  var qs = daily ? dailyRound(BANK, todayIraq()) : buildRound(BANK, {topic:cfg.topic, level:cfg.level, n:cfg.n}, Math.random);
+  if (!qs.length){ $('qbox').innerHTML = '<div class="empty">لا توجد أسئلة لهذا الاختيار. غيّر الموضوع أو المستوى.</div>'; return; }
+  var nm = cleanName($('name').value); if (nm) wallet.name = nm;
+  wallet.streak = 0; save(); clearTimer();
+  var done = lsGet(KEYS.daily, '') === todayIraq();
+  R = {qs:qs, i:0, score:0, wrong:[], coins:0, answered:false, topic:daily ? 'تحدي اليوم' : cfg.topic, daily:!!daily, noReward:!!daily && done, timer:null, limit:0, t0:0};
+  renderWallet(0); showQuestion();
+}
+function showQuestion(){
+  var q = R.qs[R.i]; R.answered = false; clearTimer();
+  R.limit = cfg.timer ? timeLimit(q) : 0; R.t0 = Date.now();
+  var h = '<div class="card"><div class="steps" id="stp">' + stepsInner(R.i, R.qs.length, false) + '</div><div class="meta"><span class="chip">' + E(KIND[q.k]) + '</span><span>السؤال ' + E(R.i + 1) + ' من ' + E(R.qs.length) + '</span><span class="score">' + coin(1) + ' ' + E(R.coins) + '</span></div><div class="q">' + E(q.q) + '</div>';
+  if (R.limit) h += '<div class="timer" id="tm"><div class="tnum" id="tnum">⏱ ' + E(R.limit) + ' ثانية</div><div class="tbar"><i id="tbar"></i></div></div>';
+  h += '</div>';
+  if (q.k === 'typed') h += '<div class="ans" id="ansrow"><input type="text" id="typed" autocomplete="off" placeholder="اكتب إجابتك"><button class="btn primary" data-act="check">تحقق</button></div>';
+  else h += '<div class="choices">' + q.c.map(function(c, i){ return '<button class="ch" data-act="pick" data-i="' + i + '">' + E(c) + '</button>'; }).join('') + '</div>';
+  $('qbox').innerHTML = h + '<div id="fb"></div>';
+  if (R.limit) R.timer = setInterval(tick, 250);
+}
+function tick(){
+  var tm = $('tm'); if (!tm || !R || R.answered){ clearTimer(); return; }
+  var rem = Math.max(0, R.limit - (Date.now() - R.t0) / 1000), pct = rem * 100 / R.limit;
+  tm.className = 'timer' + (pct < 25 ? ' low' : (pct < 50 ? ' mid' : ''));
+  $('tbar').style.width = pct.toFixed(1) + '%';
+  $('tnum').textContent = rem > 0 ? '⏱ ' + D(Math.ceil(rem)) + ' ثانية' : '⏰ انتهى الوقت';
+  if (rem <= 0){ clearTimer(); answer(null, true); }
+}
+function checkTyped(){
+  if (!R || R.answered) return;
+  var t = $('typed'); if (!t || !t.value.trim()){ if (t) t.focus(); return; }
+  answer(null, false);
+}
+function feedbackHtml(q, ok, rw, timeout, given){
+  var h = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (timeout ? 'انتهى الوقت' : (ok ? 'إجابة صحيحة' : 'الإجابة غير صحيحة')) + '</b>';
+  if (ok && rw && rw.total){
+    h += '<div class="reward">' + coin() + '<span class="pop">ربحت ' + E(rw.base + rw.bonus) + ' عملة ذهبية</span>' + (rw.bonus ? '<span class="ev">منها مكافأة التتابع ' + E(rw.bonus) + '</span>' : '') + '</div>';
+    if (rw.gift) h += '<div class="gift">🎁 هدية السلسلة (' + E(rw.streak) + ' إجابات متتالية): ' + E(rw.gift) + ' عملة إضافية</div>';
+  }
+  if (ok && R.noReward) h += '<div class="ev">سبق أن أخذت مكافأة تحدي اليوم.</div>';
+  if (!ok){
+    if (given && q.k === 'typed' && !timeout) h += '<div>جوابك: ' + E(given) + '</div>';
+    h += '<div>الجواب الصحيح: <b>' + E(answerText(q)) + '</b></div>';
+    if (rw && rw.broke >= 2) h += '<div class="ev">انقطعت سلسلتك عند ' + E(rw.broke) + ' إجابات متتالية. ابدأ سلسلة جديدة.</div>';
+  }
+  if (q.e) h += '<div>' + E(q.e) + '</div>';
+  if (q.s) h += '<div class="ev">الموضع: ' + E(q.s) + '</div>';
+  return h + '</div>';
+}
+function answer(sel, timeout){
+  if (!R || R.answered) return;
+  var q = R.qs[R.i], ok = false, given = '';
+  if (!timeout){
+    if (q.k === 'typed'){ given = ($('typed').value || '').trim().slice(0, 200); ok = gradeTyped(given, q.ans); }
+    else ok = (sel === q.a);
+  }
+  R.answered = true; clearTimer();
+  var rw, gained = 0;
+  if (ok){
+    R.score++; wallet.streak++;
+    if (R.noReward) rw = {base:0, bonus:0, gift:0, total:0, streak:wallet.streak};
+    else { rw = rewardFor(q.l, wallet.streak); gained = rw.total; R.coins += gained; wallet.coins += gained; }
+  } else { R.wrong.push(R.i); rw = {broke:wallet.streak}; wallet.streak = 0; }
+  save(); renderWallet(gained);
+  var chs = document.querySelectorAll('.ch');
+  for (var i = 0; i < chs.length; i++){
+    var idx = parseInt(chs[i].getAttribute('data-i'), 10);
+    chs[i].className = 'ch ' + (idx === q.a ? 'ok' : (idx === sel ? 'bad' : 'dim')); chs[i].disabled = true;
+  }
+  var row = $('ansrow'); if (row) row.style.display = 'none';
+  $('stp').innerHTML = stepsInner(R.i, R.qs.length, true);
+  var last = R.i === R.qs.length - 1;
+  $('fb').innerHTML = feedbackHtml(q, ok, rw, timeout, given) + '<div class="row"><button class="btn primary" data-act="next">' + (last ? 'عرض النتيجة' : 'السؤال التالي') + '</button></div>';
+  SQ.play(ok ? 'ok' + (gained ? ' coin' : '') + (rw.gift ? ' gift' : '') : 'bad');
+}
+function nextQ(){
+  if (!R || !R.answered) return;
+  R.i++;
+  if (R.i >= R.qs.length) finishRound(); else showQuestion();
+}
+function finishRound(){
+  var n = R.qs.length, pct = Math.round(R.score * 100 / n), g = R.noReward ? {name:'', amt:0} : finishGift(pct);
+  if (g.amt){ R.coins += g.amt; wallet.coins += g.amt; }
+  if (R.daily) lsSet(KEYS.daily, todayIraq());
+  save(); renderWallet(g.amt);
+  var hist = lsGet(KEYS.hist, []); hist.unshift({d:todayIraq(), t:R.topic, s:R.score, n:n, c:R.coins}); lsSet(KEYS.hist, hist.slice(0, 10));
+  var label = gradeLabel(pct);
+  var h = '<div class="result"><div class="steps">' + stepsInner(n, n, true) + '</div><div class="big">' + E(R.score) + ' / ' + E(n) + '</div><div class="lbl">' + E(label) + ' — ' + E(pct) + '٪</div><div>' + E(MOTIV[label]) + '</div>' +
+    '<div class="reward" style="justify-content:center">' + coin() + '<span>ربحت في هذه الجولة <b>' + E(R.coins) + '</b> عملة ذهبية</span></div>' +
+    (g.amt ? '<div class="gift">🎁 صندوق الهدايا ' + E(g.name) + ': ' + E(g.amt) + ' عملة إضافية</div>' : '') + '<div class="ev">' + E(R.topic) + '</div></div>';
+  if (R.wrong.length){
+    h += '<div class="review"><b>راجع هذه الأسئلة (' + E(R.wrong.length) + ')</b><ol>' + R.wrong.map(function(i){
+      var q = R.qs[i]; return '<li><div>' + E(q.q) + '</div><div>الجواب الصحيح: <b>' + E(answerText(q)) + '</b></div>' + (q.e ? '<div class="ev">' + E(q.e) + '</div>' : '') + '</li>';
+    }).join('') + '</ol></div>';
+  }
+  lastResult = '<div class="exam" dir="rtl"><h3>نتيجة ' + esc(wallet.name || 'التلميذ') + ' — ' + E(R.topic) + '</h3><p>' + E(R.score + ' من ' + n + ' — ' + label) + '</p><p>العملات المكتسبة: ' + E(R.coins) + '</p></div>';
+  h += '<div class="row">' + (R.wrong.length ? '<button class="btn gold" data-act="retry">🔁 أعد اختبار أخطائي</button>' : '') + '<button class="btn primary" data-act="start">جولة جديدة</button><button class="btn" data-act="printres">اطبع نتيجتي</button></div>';
+  $('qbox').innerHTML = h;
+  SQ.play(pct >= 80 ? 'win' : (pct >= 50 ? 'ok' : 'bad'));
+  R.finished = true;
+}
+function retryWrong(){
+  if (!R || !R.wrong.length) return;
+  var qs = R.wrong.map(function(i){ return prep(R.qs[i], Math.random); });
+  clearTimer(); wallet.streak = 0; save();
+  R = {qs:shuffle(qs, Math.random), i:0, score:0, wrong:[], coins:0, answered:false, topic:R.topic, daily:false, noReward:false, timer:null, limit:0, t0:0};
+  renderWallet(0); showQuestion();
+}
+
+/* ───────── البطاقات ───────── */
+function startCards(){
+  var pool = BANK.questions.filter(function(q){ return cfg.topic === 'الكل' || q.t === cfg.topic; });
+  C = {cards:shuffle(pool, Math.random).slice(0, 20), i:0, flip:false};
+  renderCard();
+}
+function renderCard(){
+  if (!C || !C.cards.length){ $('cbox').innerHTML = '<div class="empty">لا توجد بطاقات لهذا الموضوع.</div>'; return; }
+  var q = C.cards[C.i];
+  $('cbox').innerHTML = '<div class="fc ' + (C.flip ? 'back' : '') + '"><small>' + (C.flip ? 'الجواب' : 'السؤال') + ' — البطاقة ' + E(C.i + 1) + ' من ' + E(C.cards.length) + '</small><div>' + E(C.flip ? answerText(q) : q.q) + '</div>' +
+    (C.flip && q.e ? '<div class="ev" style="color:inherit;opacity:.85">' + E(q.e) + '</div>' : '') + '</div>' +
+    '<div class="row"><button class="btn" data-act="cprev">السابقة</button><button class="btn primary" data-act="flip">اقلب البطاقة</button><button class="btn" data-act="cnext">التالية</button></div>';
+}
+function moveCard(d){ if (!C) return; C.i = (C.i + d + C.cards.length) % C.cards.length; C.flip = false; renderCard(); }
+
+/* ───────── الشهادة ───────── */
+function showCert(){
+  var nm = cleanName($('name').value) || wallet.name, need = +BANK.meta.certMin || 50;
+  if (wallet.coins < need){ $('certbox').innerHTML = '<div class="empty">تحتاج إلى ' + E(need) + ' عملة ذهبية على الأقل للحصول على الشهادة. رصيدك الآن ' + E(wallet.coins) + '.</div>'; lastCert = ''; }
+  else if (!nm){ $('certbox').innerHTML = '<div class="empty">اكتب اسمك في تبويب التحدي أولاً ثم عد إلى هنا.</div>'; lastCert = ''; }
+  else {
+    var date = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '/');
+    lastCert = '<div class="cert"><div class="in"><div class="czig"></div>' + (BANK.meta.school ? '<div><b>' + esc(BANK.meta.school) + '</b></div>' : '') + '<h2>شهادة شكر وتقدير</h2><p>تُمنح هذه الشهادة إلى التلميذ المتميز</p><div class="cname">' + esc(nm) + '</div><p>تقديراً لتفوقه في تطبيق سوشال كويز ونجاحه في جمع <b>' + E(wallet.coins) + '</b> عملة ذهبية</p><p>بتاريخ ' + E(date) + '</p><div class="sig"><div class="sline"></div>' + esc(BANK.meta.teacher || '') + '</div></div></div>';
+    $('certbox').innerHTML = lastCert + '<div class="row"><button class="btn primary" data-act="printcert">اطبع الشهادة أو احفظها PDF</button></div>';
+  }
+  var hist = lsGet(KEYS.hist, []);
+  $('hist').innerHTML = hist.length ? '<h4>آخر نتائجي</h4><table class="hist"><thead><tr><th>التاريخ</th><th>الموضوع</th><th>النتيجة</th><th>العملات</th></tr></thead><tbody>' + hist.map(function(x){ return '<tr><td>' + E(x.d) + '</td><td>' + E(x.t) + '</td><td>' + E(x.s) + ' / ' + E(x.n) + '</td><td>' + E(x.c) + '</td></tr>'; }).join('') + '</tbody></table>' : '';
+}
+
+/* ───────── ورقة الامتحان ───────── */
+var SECS = [['mcq','اختر الإجابة الصحيحة لكل مما يأتي'],['tf','ضع علامة (صح) أو (خطأ) أمام كل عبارة'],['fill','أكمل الفراغات الآتية بما يناسبها'],['define','عرّف كل مما يأتي'],['why','علّل لما يأتي']];
+var ORD = ['الأول','الثاني','الثالث','الرابع','الخامس'], LET = ['أ','ب','ج','د'];
+function buildExamHtml(meta, qs){
+  var by = {}, body = '', key = '', ns = 0;
+  qs.forEach(function(q){ (by[q.k] = by[q.k] || []).push(q); });
+  SECS.forEach(function(s){
+    var items = by[s[0]]; if (!items || !items.length) return;
+    var name = 'السؤال ' + ORD[ns++];
+    body += '<h3>' + E(name) + ': ' + E(s[1]) + '</h3><ol>'; key += '<h3>' + E(name) + '</h3><ol>';
+    items.forEach(function(q){
+      if (q.k === 'mcq'){
+        body += '<li>' + E(q.q) + '<ul class="opts">' + q.c.map(function(c, i){ return '<li><span>' + LET[i] + ')</span>' + E(c) + '</li>'; }).join('') + '</ul></li>';
+        key += '<li>' + LET[q.a] + ') ' + E(q.c[q.a]) + '</li>';
+      } else if (q.k === 'tf'){
+        body += '<li>' + E(q.q) + ' <span class="box">&nbsp;</span></li>';
+        key += '<li>' + E(q.c[q.a]) + (q.a === 1 && q.e ? E(' — ' + q.e) : '') + '</li>';
+      } else if (q.k === 'fill'){ body += '<li>' + E(q.q) + '</li>'; key += '<li>' + E(q.c[q.a]) + '</li>'; }
+      else { body += '<li>' + E(q.q) + '<div class="lines"></div></li>'; key += '<li>' + E(q.ans[0]) + '</li>'; }
+    });
+    body += '</ol>'; key += '</ol>';
+  });
+  var head = '<div class="hd"><div><b>' + E(meta.school || 'اسم المدرسة') + '</b><br>' + E('المادة: الاجتماعيات — السادس الابتدائي') + '</div><div class="mid">' + E(meta.title || 'امتحان مراجعة') + '</div><div class="lf">' + E('التاريخ: ' + meta.date) + '<br>' + E('الموضوع: ' + meta.topic) + '</div></div><div class="nm">اسم التلميذ: ....................................... الشعبة: ..........</div>';
+  return '<div class="exam" dir="rtl">' + head + body + (meta.teacher ? '<div class="ft">مدرّس المادة: ' + E(meta.teacher) + '</div>' : '') + '</div>' +
+    '<div class="exam key" dir="rtl"><h3>نموذج الإجابة (للمعلم)</h3>' + key + '<div class="ft">تطبيق social-Quiz (سوشال كويز) — إعداد وتصميم: الأستاذ مهند السعد</div></div>';
+}
+function makeExam(){
+  var boxes = document.querySelectorAll('#etopics input'), topics = [];
+  for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) topics.push(boxes[i].value);
+  var pool = BANK.questions.filter(function(q){ return !topics.length || topics.indexOf(q.t) >= 0; });
+  var counts = {mcq:+$('ex_mcq').value, tf:+$('ex_tf').value, fill:+$('ex_fill').value, define:+$('ex_define').value, why:+$('ex_why').value}, picks = [], short = [];
+  Object.keys(counts).forEach(function(k){
+    var items = shuffle(pool.filter(function(q){ return q.k === k; }), Math.random).slice(0, counts[k]);
+    if (items.length < counts[k]) short.push(KIND[k] + ' (المتوفر ' + items.length + ')');
+    picks = picks.concat(items);
+  });
+  if (!picks.length){ $('examout').innerHTML = '<div class="empty">لا توجد أسئلة كافية بهذا الاختيار.</div>'; lastExam = ''; return; }
+  var meta = {school:$('ex_school').value, teacher:$('ex_teacher').value, title:$('ex_title').value, topic:topics.length ? topics.join(' + ') : 'مراجعة شاملة', date:todayIraq().replace(/-/g, '/')};
+  lastExam = buildExamHtml(meta, picks);
+  $('examout').innerHTML = (short.length ? '<div class="banner">تعذر استكمال: ' + E(short.join(' و')) + '</div>' : '') + '<div class="row"><button class="btn primary" data-act="printexam">اطبع الورقة أو احفظها PDF</button></div>' + lastExam;
+}
+
+/* ───────── الأحداث ───────── */
+function act(name, el){
+  unlock();
+  switch (name){
+    case 'tab': showTab(el.getAttribute('data-tab')); break;
+    case 'start': startRound(false); break;
+    case 'daily': startRound(true); break;
+    case 'pick': answer(parseInt(el.getAttribute('data-i'), 10), false); break;
+    case 'check': checkTyped(); break;
+    case 'next': nextQ(); break;
+    case 'retry': retryWrong(); break;
+    case 'printres': printHtml(lastResult); break;
+    case 'cards': startCards(); break;
+    case 'flip': if (C){ C.flip = !C.flip; renderCard(); } break;
+    case 'cprev': moveCard(-1); break;
+    case 'cnext': moveCard(1); break;
+    case 'cert': showCert(); break;
+    case 'printcert': printHtml(lastCert); break;
+    case 'exam': makeExam(); break;
+    case 'printexam': printHtml(lastExam); break;
+    case 'reset': if (window.confirm('هل تريد تصفير الرصيد؟')){ wallet.coins = 0; wallet.streak = 0; save(); renderWallet(0); } break;
+    case 'mute': SQ.on = !SQ.on; lsSet(KEYS.mute, SQ.on ? '0' : '1'); renderWallet(0); if (SQ.on) SQ.play('coin'); break;
+  }
+}
+SQ.act = act;
+function onChange(id){
+  cfg.topic = $('topic').value; cfg.level = $('level').value; cfg.n = +$('n').value; cfg.ad = $('ad').checked; cfg.timer = $('tmr').checked;
+  lsSet(KEYS.cfg, cfg); renderWallet(0);
+}
+function init(){
+  loadState();
+  fillSelects(); renderWallet(0);
+  document.addEventListener('click', function(ev){
+    var b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (b) act(b.getAttribute('data-act'), b);
+  });
+  ['topic','level','n','ad','tmr'].forEach(function(id){ $(id).addEventListener('change', onChange); });
+  $('name').addEventListener('change', function(){ var nm = cleanName($('name').value); if (nm){ wallet.name = nm; save(); } });
+  document.addEventListener('keydown', function(ev){ if (ev && ev.key === 'Enter' && ev.target && ev.target.id === 'typed') checkTyped(); });
+  ['pointerdown','touchend'].forEach(function(e){ document.addEventListener(e, unlock, {capture:true, passive:true}); });
+  try {
+    fetch('questions.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (!j) return; var b = sanitizeBank(j);
+      if (b.questions.length){ BANK = b; fillSelects(); renderWallet(0); }
+    }).catch(function(){});
+  } catch(e){}
+}
+BANK = sanitizeBank(JSON.parse($('bank').textContent));
+SQ.state = function(){ return {BANK:BANK, wallet:wallet, R:R, cfg:cfg}; };
+SQ.init = init;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
